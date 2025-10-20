@@ -470,9 +470,21 @@ body {
   background: linear-gradient(to right, #000, #333, #000);
   transform: translateX(-50%) translateZ(-15px);
   opacity: 0;
-  transition: opacity 1s;
+  transition: opacity .5s;
 }
 
 .book.open::before {
   opacity: 1;
+}
+
+@keyframes blink {
+  0%, 100% { color: black; }
+  50% { color: red; }
+}
+
+.flash {
+  position: absolute;
+  top: 1px;
+  animation: blink 3s infinite;
+  font-weight: bold;
 }
